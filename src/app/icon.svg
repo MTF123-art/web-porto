@@ -1,3 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#0b1623" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="44" letter-spacing="-2">m<tspan fill="#1282d4">.</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .mtf-primary { fill: #0b1623; }
+    .mtf-accent { fill: #1282d4; }
+    @media (prefers-color-scheme: dark) {
+      .mtf-primary { fill: #f2f1ed; }
+      .mtf-accent { fill: #4eb2f5; }
+    }
+  </style>
+  <path class="mtf-primary" d="M3 48V16H10.5L17.5 31.5L24.5 16H32V48H26V28L19.5 41.5H15.5L9 28V48H3Z M38.5 25.5H44.5V48H38.5Z M49.5 25.5H55.5V48H49.5Z M49.5 33H61V38.5H49.5Z"/>
+  <path class="mtf-accent" d="M35 16H61V22H35Z"/>
 </svg>

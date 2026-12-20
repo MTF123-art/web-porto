@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
 import type { PortfolioContent } from "@/data/portfolio";
 import { PROFILE_LINKS } from "@/data/portfolio";
+import { MtfWatermark } from "./MtfWatermark";
 import { Reveal } from "./Reveal";
 
 export function ExperienceSection({
@@ -24,11 +25,16 @@ export function ExperienceSection({
       aria-labelledby="experience-heading"
       className="surface-midnight w-full relative overflow-x-clip text-[#f2f1ed] py-20 md:py-28 lg:py-32 scroll-mt-16"
     >
-      {/* Subtle blueprint grid on dark midnight navy */}
+      {/* Subtle blueprint grid + MTF brand mark watermark (clipped separately so sticky works) */}
       <div
         aria-hidden="true"
-        className="grid-drafting-dark absolute inset-0 pointer-events-none z-0"
-      />
+        className="grid-drafting-dark absolute inset-0 pointer-events-none z-0 overflow-hidden"
+      >
+        <MtfWatermark
+          tone="dark"
+          className="block absolute -right-10 md:-right-6 -bottom-10 md:-bottom-16 lg:-bottom-24 w-[280px] sm:w-[400px] md:w-[560px] lg:w-[780px] h-auto"
+        />
+      </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">

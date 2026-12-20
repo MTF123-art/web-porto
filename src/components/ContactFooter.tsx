@@ -3,6 +3,7 @@
 import { ArrowDown, ArrowUp, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import type { Lang, PortfolioContent } from "@/data/portfolio";
 import { PROFILE_LINKS, getWhatsAppUrl } from "@/data/portfolio";
+import { MtfWatermark } from "./MtfWatermark";
 import { Reveal } from "./Reveal";
 
 export function ContactFooter({
@@ -23,6 +24,10 @@ export function ContactFooter({
       id="contact"
       className="surface-sky w-full relative overflow-hidden text-white border-t-2 border-[#0b1623]"
     >
+      <MtfWatermark
+        tone="sky"
+        className="block absolute -right-12 md:-right-24 -top-6 md:-top-10 w-[280px] sm:w-[420px] md:w-[560px] lg:w-[760px] h-auto z-0"
+      />
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 pt-20 md:pt-28 pb-10">
         {/* Monumental sky-blue poster closing headline */}
         <Reveal>

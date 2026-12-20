@@ -3,6 +3,7 @@
 import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import type { Lang, PortfolioContent } from "@/data/portfolio";
 import { PROFILE_LINKS } from "@/data/portfolio";
+import { MtfWatermark } from "./MtfWatermark";
 
 export function HeroSection({
   lang,
@@ -25,6 +26,14 @@ export function HeroSection({
       <div
         aria-hidden="true"
         className="grid-drafting-light absolute inset-0 pointer-events-none z-0"
+      />
+
+      {/* Subtle monochrome MTF brand mark watermark on right edge */}
+      <MtfWatermark
+        tone="light"
+        monochrome
+        opacity={0.07}
+        className="block absolute -right-10 sm:-right-16 md:-right-20 top-1/2 -translate-y-1/2 w-[260px] sm:w-[380px] md:w-[540px] lg:w-[720px] h-auto z-0"
       />
 
       {/* Corner architectural registration crosshairs */}
