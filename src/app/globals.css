@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bone: #f2f1ed;
+  --color-ink: #0b1623;
+  --color-ink-muted: #465463;
+  --color-sky: #1282d4;
+  --color-sky-ink: #0d66a8;
+  --color-sky-bright: #4eb2f5;
+  --color-sky-wash: #dcebf7;
+  --color-midnight: #0b1623;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-jakarta), sans-serif;
+  --font-editorial: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  background-color: #f2f1ed;
+  color: #0b1623;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #1282d4;
+  color: #ffffff;
+}
+
+/* Explicit high-contrast keyboard focus outlines */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #0d66a8;
+  outline-offset: 3px;
+}
+
+.surface-midnight a:focus-visible,
+.surface-midnight button:focus-visible {
+  outline: 2px solid #4eb2f5;
+  outline-offset: 3px;
+}
+
+.surface-sky a:focus-visible,
+.surface-sky button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Tactile archival paper & poster textures */
+.surface-bone {
+  position: relative;
+  background-color: #f2f1ed;
+}
+.surface-bone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/textures/paper.png");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  opacity: 0.48;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.surface-midnight {
+  position: relative;
+  background-color: #0b1623;
+}
+.surface-midnight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/textures/paper.png");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  opacity: 0.28;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.surface-sky {
+  position: relative;
+  background-color: #0d68ad;
+}
+.surface-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/textures/paper.png");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Fine architectural drafting grids */
+.grid-drafting-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 22, 35, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 22, 35, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.grid-drafting-dark {
+  background-image:
+    linear-gradient(to right, rgba(78, 178, 245, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(78, 178, 245, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Architectural solid offset shadows (sharp, zero blur) */
+.plate-shadow-sky {
+  box-shadow: 7px 7px 0px 0px #1282d4;
+}
+
+/* Scroll reveal helper */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-transition {
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-transition {
+    transition: none;
+  }
+}
