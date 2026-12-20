@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { ContactFooter } from "@/components/ContactFooter";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { HeroSection } from "@/components/HeroSection";
-import { NoticeProvider } from "@/components/NoticeContext";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { TopNav } from "@/components/TopNav";
@@ -19,7 +18,8 @@ export default async function Home({
   const content = PORTFOLIO_DATA[lang];
 
   return (
-    <NoticeProvider content={content}>
+    <>
+      <TopNav lang={lang} content={content} />
       <main className="relative min-h-screen w-full overflow-x-clip">
         <a
           href={`/${lang}#projects`}
@@ -27,13 +27,12 @@ export default async function Home({
         >
           {content.meta.skipToContent}
         </a>
-        <TopNav lang={lang} content={content} />
         <HeroSection lang={lang} content={content} />
         <ProjectsSection lang={lang} content={content} />
         <ExperienceSection content={content} />
         <SkillsSection content={content} />
-        <ContactFooter lang={lang} content={content} />
       </main>
-    </NoticeProvider>
+      <ContactFooter lang={lang} content={content} />
+    </>
   );
 }

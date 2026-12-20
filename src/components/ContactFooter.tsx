@@ -30,12 +30,14 @@ export function ContactFooter({
             <div className="font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#e3f1fc] mb-4">
               04 {"//"} {contact.eyebrow}
             </div>
-            <h2 className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.84] text-white text-[clamp(3.2rem,10.2vw,8.6rem)]">
-              {contact.headingLead}
+            <h2 className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.84] text-white">
+              <span className="block text-[clamp(3.2rem,10.2vw,8.6rem)]">
+                {contact.headingLead}
+              </span>{" "}
+              <span className="block font-editorial italic font-normal normal-case tracking-normal text-[clamp(2.8rem,7.8vw,6.4rem)] leading-[0.92] text-[#e3f1fc] -mt-1">
+                {contact.headingAccent}
+              </span>
             </h2>
-            <div className="font-editorial italic text-[clamp(2.8rem,7.8vw,6.4rem)] leading-[0.92] text-[#e3f1fc] -mt-1">
-              {contact.headingAccent}
-            </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
@@ -48,7 +50,7 @@ export function ContactFooter({
                 <span>{contact.whatsappCta}</span>
               </a>
               <a
-                href={`mailto:${PROFILE_LINKS.email}`}
+                href={`mailto:${PROFILE_LINKS.email}?subject=${encodeURIComponent(content.meta.contactEmailSubject)}`}
                 className="inline-flex items-center gap-2.5 border-2 border-white bg-transparent hover:bg-white hover:text-[#0b1623] text-white font-mono text-[11px] font-bold uppercase tracking-[0.2em] px-5 py-3.5 transition-colors"
               >
                 <Mail className="w-4 h-4" />

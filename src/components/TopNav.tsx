@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, X } from "lucide-react";
+import { X } from "lucide-react";
 import type { Lang, PortfolioContent } from "@/data/portfolio";
 import { PROFILE_LINKS, getWhatsAppUrl } from "@/data/portfolio";
 
@@ -19,9 +19,6 @@ export function TopNav({
   lang: Lang;
   content: PortfolioContent;
 }) {
-  const cvUrl = PROFILE_LINKS.cvPdfUrl[lang];
-  const cvFileName =
-    lang === "en" ? "AhmadMuqtafi_CV_ENG.pdf" : "AhmadMuqtafi_CV_ID.pdf";
   const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -113,6 +110,7 @@ export function TopNav({
                 <a
                   key={item.id}
                   href={item.href}
+                  aria-current={isActive || undefined}
                   className={`relative py-1 text-[13px] font-medium tracking-[-0.01em] transition-colors ${
                     isActive
                       ? "text-[#0b1623]"
@@ -132,7 +130,7 @@ export function TopNav({
           </nav>
 
           {/* Minimal text controls right */}
-          <div className="hidden md:flex items-center gap-6 shrink-0">
+          <div className="hidden md:flex items-center shrink-0">
             <div
               role="group"
               aria-label="Language toggle"
@@ -166,25 +164,16 @@ export function TopNav({
                 ID
               </Link>
             </div>
-
-            <a
-              href={cvUrl}
-              download={cvFileName}
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b1623] border-b border-[#0b1623] pb-0.5 hover:text-[#1282d4] hover:border-[#1282d4] transition-colors"
-            >
-              <span>{content.nav.cvShort}</span>
-              <ArrowDown className="w-3 h-3" />
-            </a>
           </div>
 
-          {/* Minimal mobile text toggle (no boxy hamburger button) */}
+          {/* Mobile: text menu toggle (no boxy hamburger button) */}
           <button
             ref={triggerRef}
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label={content.nav.openMenu}
             aria-expanded={menuOpen}
-            className="md:hidden font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#0b1623] border-b border-[#0b1623] py-2 min-h-[40px] inline-flex items-center cursor-pointer"
+            className="md:hidden font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#0b1623] border-b border-[#0b1623] py-2 min-h-[44px] inline-flex items-center cursor-pointer"
           >
             Menu
           </button>
@@ -246,7 +235,7 @@ export function TopNav({
               ))}
             </nav>
 
-            <div className="mt-10 pt-6 border-t border-[#0b1623]/15 flex items-center justify-between">
+            <div className="mt-10 pt-6 border-t border-[#0b1623]/15 flex items-center">
               <div className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-wider">
                 <Link
                   href="/en"
@@ -274,16 +263,6 @@ export function TopNav({
                   ID
                 </Link>
               </div>
-
-              <a
-                href={cvUrl}
-                download={cvFileName}
-                onClick={() => setMenuOpen(false)}
-                className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0b1623] border-b border-[#0b1623] pb-0.5"
-              >
-                <span>{content.meta.secondaryCta}</span>
-                <ArrowDown className="w-3.5 h-3.5" />
-              </a>
             </div>
           </div>
 

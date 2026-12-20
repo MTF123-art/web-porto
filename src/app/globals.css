@@ -37,6 +37,26 @@ body {
   color: #ffffff;
 }
 
+/* Editorial blueprint scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #0b1623 #f2f1ed;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background-color: #f2f1ed;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #0b1623;
+  border: 2px solid #f2f1ed;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #0d66a8;
+}
+
 /* Explicit high-contrast keyboard focus outlines */
 a:focus-visible,
 button:focus-visible {

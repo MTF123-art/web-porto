@@ -53,11 +53,6 @@ export interface SkillGroup {
   items: string[];
 }
 
-export interface DossierStat {
-  value: string;
-  label: string;
-}
-
 export interface PortfolioContent {
   meta: {
     brandName: string;
@@ -73,17 +68,13 @@ export interface PortfolioContent {
     exploreLink: string;
     dossierTitle: string;
     dossierTag: string;
-    dossierStats: DossierStat[];
     heroHeadlineLead: string;
     heroHeadlineAccent: string;
     heroHeadlineTail: string;
     specLabel: string;
-    scrollLabel: string;
     skipToContent: string;
-    projectPlaceholderToast: string;
-    noticeEmailCta: string;
-    noticeEmailSubject: string;
-    noticeCloseLabel: string;
+    projectEmailSubject: string;
+    contactEmailSubject: string;
   };
   nav: {
     projects: string;
@@ -205,23 +196,13 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
       exploreLink: "Explore Projects",
       dossierTitle: "Engineering Dossier",
       dossierTag: "2024 — 2026",
-      dossierStats: [
-        { value: "06", label: "Shipped Systems" },
-        { value: "128", label: "PHPUnit Tests (SIAKAD)" },
-        { value: "1st", label: "AID Sumenep 2025" },
-        { value: "Top 100", label: "BEKUP Create Nat'l" },
-      ],
       heroHeadlineLead: "Engineering",
       heroHeadlineAccent: "dependable systems",
       heroHeadlineTail: "for schools, government & growing businesses.",
       specLabel: "SPEC",
-      scrollLabel: "SCROLL",
       skipToContent: "Skip to projects",
-      projectPlaceholderToast:
-        "This project's public link is being finalized. Feel free to request a walkthrough via Email or LinkedIn.",
-      noticeEmailCta: "Email Request",
-      noticeEmailSubject: "Project Walkthrough Request — Ahmad Muqtafi",
-      noticeCloseLabel: "Close notice",
+      projectEmailSubject: "Project Walkthrough Request",
+      contactEmailSubject: "Opportunity Inquiry — Ahmad Muqtafi",
     },
     nav: {
       projects: "Projects",
@@ -581,23 +562,13 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
       exploreLink: "Lihat Proyek",
       dossierTitle: "Ringkasan Teknis",
       dossierTag: "2024 — 2026",
-      dossierStats: [
-        { value: "06", label: "Sistem Selesai" },
-        { value: "128", label: "Tes PHPUnit (SIAKAD)" },
-        { value: "Juara 1", label: "AID Sumenep 2025" },
-        { value: "Top 100", label: "BEKUP Create Nasional" },
-      ],
       heroHeadlineLead: "Merancang",
       heroHeadlineAccent: "sistem yang tangguh",
       heroHeadlineTail: "untuk sekolah, instansi & bisnis yang bertumbuh.",
       specLabel: "SPEK",
-      scrollLabel: "GULIR",
       skipToContent: "Lewati ke proyek",
-      projectPlaceholderToast:
-        "Tautan publik proyek ini sedang disiapkan. Silakan minta demo atau rinciannya lewat Email atau LinkedIn.",
-      noticeEmailCta: "Minta via Email",
-      noticeEmailSubject: "Permintaan Demo Proyek — Ahmad Muqtafi",
-      noticeCloseLabel: "Tutup pemberitahuan",
+      projectEmailSubject: "Permintaan Demo Proyek",
+      contactEmailSubject: "Diskusi Peluang — Ahmad Muqtafi",
     },
     nav: {
       projects: "Proyek",

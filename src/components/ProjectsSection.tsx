@@ -6,9 +6,8 @@ import type {
   Lang,
   PortfolioContent,
   ProjectCategory,
-  ProjectItem,
 } from "@/data/portfolio";
-import { useNotice } from "./NoticeContext";
+import { PROFILE_LINKS, getWhatsAppUrl } from "@/data/portfolio";
 import { ProjectBrowserFrame } from "./ProjectBrowserFrame";
 import { Reveal } from "./Reveal";
 
@@ -21,8 +20,7 @@ export function ProjectsSection({
   lang: Lang;
   content: PortfolioContent;
 }) {
-  const { showNotice } = useNotice();
-  const { projects, meta } = content;
+  const { projects, meta, contact } = content;
   const [filter, setFilter] = useState<ProjectCategory>("all");
 
   const filtered =
@@ -34,15 +32,6 @@ export function ProjectsSection({
     cat === "all"
       ? projects.items.length
       : projects.items.filter((item) => item.categories.includes(cat)).length;
-
-  const handleProjectClick = (project: ProjectItem) => {
-    const url = project.liveUrl || project.repoUrl;
-    if (url) {
-      window.open(url, "_blank", "noopener,noreferrer");
-      return;
-    }
-    showNotice(meta.projectPlaceholderToast);
-  };
 
   return (
     <section
@@ -101,28 +90,53 @@ export function ProjectsSection({
 
         {/* Full-width ruled Editorial Exhibit Plates */}
         <div className="divide-y divide-[#0b1623]/25 border-b border-[#0b1623]/25">
-          {filtered.map((project, idx) => (
+          {filtered.map((project, idx) => {
+            const projectUrl = project.liveUrl || project.repoUrl;
+            const isReversed = idx % 2 === 1;
+            return (
             <Reveal key={project.code} delayMs={idx * 40}>
               <article className="group py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 {/* Col 1: Giant mono plate number + metadata */}
-                <div className="lg:col-span-2 flex lg:flex-col justify-between items-baseline lg:items-start gap-2">
+                <div
+                  className={`lg:col-span-2 flex lg:flex-col justify-between items-baseline gap-2 ${
+                    isReversed
+                      ? "lg:order-3 lg:items-end lg:text-right"
+                      : "lg:order-1 lg:items-start"
+                  }`}
+                >
                   <span className="font-display text-5xl md:text-6xl font-extrabold leading-none tracking-tighter text-[#0b1623]/15 group-hover:text-[#1282d4] transition-colors">
                     {project.id}
                   </span>
-                  <div className="lg:mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#465463] space-y-1 text-right lg:text-left">
+                  <div
+                    className={`lg:mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#465463] space-y-1 text-right ${
+                      isReversed ? "lg:text-right" : "lg:text-left"
+                    }`}
+                  >
                     <div className="font-bold text-[#0d66a8]">{project.code}</div>
                     <div>{project.year}</div>
                   </div>
                 </div>
 
                 {/* Col 2: Title, client, summary, spec chips, CTA */}
-                <div className="lg:col-span-5 space-y-4">
+                <div className="lg:col-span-5 lg:order-2 space-y-4">
                   <div>
                     <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0d66a8]">
                       {project.typeLabel}
                     </div>
                     <h3 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-[-0.03em] leading-[0.95] text-[#0b1623] mt-1.5 group-hover:text-[#1282d4] transition-colors">
-                      {project.title}
+                      {projectUrl ? (
+                        <a
+                          href={projectUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title} — ${project.typeLabel}`}
+                          className="hover:text-[#1282d4] transition-colors"
+                        >
+                          {project.title}
+                        </a>
+                      ) : (
+                        project.title
+                      )}
                     </h3>
                     <div className="font-editorial italic text-xl text-[#465463] mt-1">
                       {project.client}
@@ -145,23 +159,52 @@ export function ProjectsSection({
                     ))}
                   </div>
 
-                  <div className="pt-2 flex flex-wrap items-center gap-6">
-                    <button
-                      type="button"
-                      onClick={() => handleProjectClick(project)}
-                      className="inline-flex items-center gap-2 pb-1 border-b-2 border-[#0b1623] font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#0b1623] hover:text-[#1282d4] hover:border-[#1282d4] cursor-pointer transition-colors"
-                    >
-                      <span>
-                        {project.liveUrl
-                          ? projects.liveCta
-                          : project.repoUrl
-                          ? projects.repoCta
-                          : projects.pendingLiveLabel}
-                      </span>
-                      {(project.liveUrl || project.repoUrl) && (
+                  <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    {projectUrl ? (
+                      <a
+                        href={projectUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} — ${project.liveUrl ? projects.liveCta : projects.repoCta}`}
+                        className="inline-flex items-center gap-2 pb-1 border-b-2 border-[#0b1623] font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#0b1623] hover:text-[#1282d4] hover:border-[#1282d4] transition-colors"
+                      >
+                        <span>
+                          {project.liveUrl ? projects.liveCta : projects.repoCta}
+                        </span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
-                      )}
-                    </button>
+                      </a>
+                    ) : (
+                      <>
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#465463]">
+                          {projects.pendingLiveLabel}
+                        </span>
+                        <a
+                          href={`mailto:${PROFILE_LINKS.email}?subject=${encodeURIComponent(`${meta.projectEmailSubject}: ${project.title}`)}`}
+                          className="inline-flex items-center gap-2 pb-1 border-b border-[#0b1623]/50 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#0b1623] hover:text-[#1282d4] hover:border-[#1282d4] transition-colors"
+                        >
+                          <span>{contact.emailCta}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                        <a
+                          href={getWhatsAppUrl(lang)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 pb-1 border-b border-[#0b1623]/50 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#0b1623] hover:text-[#1282d4] hover:border-[#1282d4] transition-colors"
+                        >
+                          <span>{contact.whatsappCta}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                        <a
+                          href={PROFILE_LINKS.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 pb-1 border-b border-[#0b1623]/50 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#0b1623] hover:text-[#1282d4] hover:border-[#1282d4] transition-colors"
+                        >
+                          <span>{contact.linkedinLabel}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      </>
+                    )}
 
                     <span className="font-mono text-[10px] text-[#465463]">
                       {project.stack.slice(0, 3).join(" / ")}
@@ -170,12 +213,17 @@ export function ProjectsSection({
                 </div>
 
                 {/* Col 3: Architectural Blueprint Plate Frame */}
-                <div className="lg:col-span-5">
-                  <ProjectBrowserFrame project={project} />
+                <div
+                  className={`lg:col-span-5 ${
+                    isReversed ? "lg:order-1" : "lg:order-3"
+                  }`}
+                >
+                  <ProjectBrowserFrame project={project} href={projectUrl} />
                 </div>
               </article>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
 
         {/* Minimal open slot strip */}

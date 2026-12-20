@@ -321,25 +321,35 @@ const BLUEPRINT_MAP: Record<MockupVariant, () => React.ReactElement> = {
   inscore: InscoreBlueprint,
 };
 
-export function ProjectBrowserFrame({ project }: { project: ProjectItem }) {
+export function ProjectBrowserFrame({
+  project,
+  href,
+}: {
+  project: ProjectItem;
+  href?: string;
+}) {
   const Preview = BLUEPRINT_MAP[project.variant];
+  const hoverBadge = project.liveUrl
+    ? "LIVE ↗"
+    : project.repoUrl
+    ? "REPO ↗"
+    : null;
 
   return (
-    <div className="relative border-[1.5px] border-[#0b1623] bg-white plate-shadow-sky transition-transform duration-300 ease-out group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
+    <div className="relative border-[1.5px] border-[#0b1623] bg-white plate-shadow-sky transition-transform duration-300 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1">
       {/* Sharp architectural plate caption bar */}
       <div className="flex items-center justify-between gap-3 px-3.5 py-2 bg-[#0b1623] text-white border-b border-[#0b1623]">
         <span className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#4eb2f5] shrink-0">
           PLATE {project.id}
           {!project.image && (
-            <span className="hidden sm:inline text-slate-300 font-medium">
-              {" "}
-              · SCHEMATIC
-            </span>
+            <span className="text-slate-300 font-medium"> · SCHEMATIC</span>
           )}
         </span>
-        <span className="font-mono text-[9px] text-slate-100 truncate">
-          {project.domainLabel}
-        </span>
+        {project.image && (
+          <span className="font-mono text-[9px] text-slate-100 truncate">
+            {project.domainLabel}
+          </span>
+        )}
         <span className="font-mono text-[9px] font-bold uppercase tracking-widest text-white shrink-0">
           {project.year}
         </span>
@@ -347,17 +357,47 @@ export function ProjectBrowserFrame({ project }: { project: ProjectItem }) {
 
       <div className="relative aspect-[16/10] w-full overflow-hidden">
         {project.image ? (
-          <Image
-            src={project.image}
-            alt={`${project.title} — ${project.typeLabel} for ${project.client}`}
-            fill
-            sizes="(max-width: 1024px) 100vw, 42vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-          />
+          href ? (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} — ${project.typeLabel}`}
+              className="relative block h-full w-full"
+            >
+              <Image
+                src={project.image}
+                alt={`${project.title} — ${project.typeLabel} for ${project.client}`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover grayscale-[28%] contrast-[1.03] transition-all duration-500 ease-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-[1.02]"
+              />
+            </a>
+          ) : (
+            <Image
+              src={project.image}
+              alt={`${project.title} — ${project.typeLabel} for ${project.client}`}
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover grayscale-[28%] contrast-[1.03] transition-all duration-500 ease-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-[1.02]"
+            />
+          )
         ) : (
-          <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+          <div
+            aria-hidden="true"
+            className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          >
             <Preview />
           </div>
+        )}
+
+        {hoverBadge && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-3 right-3 bg-[#0b1623] text-[#7cc4fa] border border-[#4eb2f5]/70 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.2em] opacity-0 translate-y-1.5 transition-all duration-250 ease-out group-hover:opacity-100 group-hover:translate-y-0"
+          >
+            {hoverBadge}
+          </span>
         )}
       </div>
     </div>
