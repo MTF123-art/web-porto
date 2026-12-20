@@ -223,7 +223,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["6 Roles / 23 Perms", "HMAC-SHA256 QR", "128 PHPUnit Tests"],
           stack: ["Laravel 13", "PHP 8.3", "PostgreSQL", "Docker", "Tailwind v4"],
           variant: "siakad",
-          image: "/projects/siakad.png",
+          image: "/projects/siakad.webp",
           liveUrl: "https://siakad.mata.sch.id/",
         },
         {
@@ -240,7 +240,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["lockForUpdate()", "Auto 50% DP", "31 PHPUnit Tests"],
           stack: ["Laravel 13", "Filament 5", "Livewire", "MySQL", "DomPDF"],
           variant: "uka",
-          image: "/projects/uka-gallery.png",
+          image: "/projects/uka-gallery.webp",
           liveUrl: "https://ukagallery.id/",
         },
         {
@@ -257,7 +257,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["8 Core Modules", "ESP32 + GM65", "Livewire Polling"],
           stack: ["Laravel 12", "Filament v5", "Livewire v4", "ESP32", "MySQL"],
           variant: "sipeka",
-          image: "/projects/sipeka.png",
+          image: "/projects/sipeka.webp",
           liveUrl: "https://sipeka.sdntlontoraja6.sch.id/",
         },
         {
@@ -578,7 +578,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["6 Peran / 23 Izin", "QR HMAC-SHA256", "128 Tes PHPUnit"],
           stack: ["Laravel 13", "PHP 8.3", "PostgreSQL", "Docker", "Tailwind v4"],
           variant: "siakad",
-          image: "/projects/siakad.png",
+          image: "/projects/siakad.webp",
           liveUrl: "https://siakad.mata.sch.id/",
         },
         {
@@ -595,7 +595,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["lockForUpdate()", "DP 50% Otomatis", "31 Tes PHPUnit"],
           stack: ["Laravel 13", "Filament 5", "Livewire", "MySQL", "DomPDF"],
           variant: "uka",
-          image: "/projects/uka-gallery.png",
+          image: "/projects/uka-gallery.webp",
           liveUrl: "https://ukagallery.id/",
         },
         {
@@ -612,7 +612,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["8 Modul Inti", "ESP32 + GM65", "Livewire Polling"],
           stack: ["Laravel 12", "Filament v5", "Livewire v4", "ESP32", "MySQL"],
           variant: "sipeka",
-          image: "/projects/sipeka.png",
+          image: "/projects/sipeka.webp",
           liveUrl: "https://sipeka.sdntlontoraja6.sch.id/",
         },
         {

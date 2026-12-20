@@ -5,7 +5,14 @@ import {
   JetBrains_Mono,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import { JsonLd } from "@/components/JsonLd";
 import { LanguageProvider } from "@/components/LanguageContext";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -34,9 +41,12 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ahmad Muqtafi — Full Stack & Mobile Developer",
-  description:
-    "Engineering monograph & portfolio of Ahmad Muqtafi, a Full Stack & Mobile Developer from Sumenep, East Java. Laravel, REST APIs, IoT integration, and Flutter. 1st Place AID Sumenep 2025.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
   keywords: [
     "Ahmad Muqtafi",
     "Full Stack Developer",
@@ -44,18 +54,45 @@ export const metadata: Metadata = {
     "Mobile Developer",
     "Laravel Developer",
     "Flutter Developer",
-    "IoT Integration",
+    "IoT Developer",
+    "ESP32",
     "Sumenep",
+    "Madura",
+    "Jawa Timur",
     "Indonesia",
     "Portfolio",
   ],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "portfolio",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Ahmad Muqtafi — Full Stack & Mobile Developer",
-    description:
-      "Production web platforms, Laravel backends, IoT integrations, and Flutter mobile apps built for schools, government, SMEs, and national bootcamps.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     type: "website",
     locale: "en_US",
     alternateLocale: "id_ID",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   verification: {
     google: "JnA3IicwreHojA4yDDLlEcIvBBe_s2gXsUe36iCs590",
@@ -74,6 +111,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="antialiased">
+        <JsonLd />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
