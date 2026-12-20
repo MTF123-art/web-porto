@@ -90,6 +90,7 @@ export interface PortfolioContent {
     heading: string;
     filterLabels: Record<ProjectCategory, string>;
     liveCta: string;
+    repoCta: string;
     pendingLiveLabel: string;
     nextBuildTitle: string;
     nextBuildDesc: string;
@@ -146,7 +147,7 @@ export const PROFILE_LINKS = {
   phoneDisplay: "+62 852-3415-8833",
   whatsappUrl: "https://wa.me/6285234158833",
   linkedinUrl: "https://www.linkedin.com/in/ahmad-muqtafi-410bb830a",
-  githubUrl: "", // PLACEHOLDER: e.g. "https://github.com/your-username"
+  githubUrl: "https://github.com/MTF123-art",
   cvPdfUrl: {
     en: "", // PLACEHOLDER: e.g. "/cv/AhmadMuqtafi_CV_ENG.pdf"
     id: "", // PLACEHOLDER: e.g. "/cv/AhmadMuqtafi_CV_ID.pdf"
@@ -201,6 +202,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
         govtech: "GovTech",
       },
       liveCta: "Open Live Site",
+      repoCta: "View Repository",
       pendingLiveLabel: "Link Soon",
       nextBuildTitle: "Have a system in mind?",
       nextBuildDesc:
@@ -210,7 +212,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
         {
           id: "01",
           code: "AM-01",
-          domainLabel: "siakad-mata.internal",
+          domainLabel: "siakad.mata.sch.id",
           title: "SIAKAD MATA",
           client: "Madrasah Aliyah Tahfidz Annuqayah",
           typeLabel: "Academic & Attendance Platform",
@@ -221,12 +223,13 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["6 Roles / 23 Perms", "HMAC-SHA256 QR", "128 PHPUnit Tests"],
           stack: ["Laravel 13", "PHP 8.3", "PostgreSQL", "Docker", "Tailwind v4"],
           variant: "siakad",
-          liveUrl: "",
+          image: "/projects/siakad.png",
+          liveUrl: "https://siakad.mata.sch.id/",
         },
         {
           id: "02",
           code: "AM-02",
-          domainLabel: "uka-gallery.id",
+          domainLabel: "ukagallery.id",
           title: "UKA Gallery",
           client: "UKA Makeup & Gallery",
           typeLabel: "Rental & Booking Platform",
@@ -237,12 +240,13 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["lockForUpdate()", "Auto 50% DP", "31 PHPUnit Tests"],
           stack: ["Laravel 13", "Filament 5", "Livewire", "MySQL", "DomPDF"],
           variant: "uka",
-          liveUrl: "",
+          image: "/projects/uka-gallery.png",
+          liveUrl: "https://ukagallery.id/",
         },
         {
           id: "03",
           code: "AM-03",
-          domainLabel: "sipeka-iot.device",
+          domainLabel: "sipeka.sdntlontoraja6.sch.id",
           title: "SIPEKA IoT",
           client: "SDN Tlontoraja 6 Pamekasan",
           typeLabel: "School Info + Hardware Scanner",
@@ -253,7 +257,8 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["8 Core Modules", "ESP32 + GM65", "Livewire Polling"],
           stack: ["Laravel 12", "Filament v5", "Livewire v4", "ESP32", "MySQL"],
           variant: "sipeka",
-          liveUrl: "",
+          image: "/projects/sipeka.png",
+          liveUrl: "https://sipeka.sdntlontoraja6.sch.id/",
         },
         {
           id: "04",
@@ -274,7 +279,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
         {
           id: "05",
           code: "AM-05",
-          domainLabel: "ecosort.apk",
+          domainLabel: "github.com/MTF123-art/EcoSort",
           title: "EcoSort AI",
           client: "Personal Project",
           typeLabel: "Flutter + Gemini AI Mobile App",
@@ -285,12 +290,12 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["Gemini Vision AI", "Recycling Tips", "Installable APK"],
           stack: ["Flutter", "Dart", "Gemini API", "Material Design"],
           variant: "ecosort",
-          liveUrl: "",
+          repoUrl: "https://github.com/MTF123-art/EcoSort",
         },
         {
           id: "06",
           code: "AM-06",
-          domainLabel: "inscore.capstone",
+          domainLabel: "github.com/AZulUye/Inscore-App",
           title: "Inscore MVP",
           client: "BEKUP Create Bootcamp 2025",
           typeLabel: "Startup Capstone · Top 100 Nat'l",
@@ -301,7 +306,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["Top 100 National", "Meta Graph API", "Team of 4"],
           stack: ["Flutter", "Laravel", "Meta Graph API", "REST API"],
           variant: "inscore",
-          liveUrl: "",
+          repoUrl: "https://github.com/AZulUye/Inscore-App",
         },
       ],
     },
@@ -443,9 +448,6 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
             "JavaScript",
             "Blade",
             "REST API",
-            "RBAC (Spatie)",
-            "Laravel Excel",
-            "DomPDF",
             "Queues & Cron",
           ],
         },
@@ -555,6 +557,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
         govtech: "GovTech",
       },
       liveCta: "Buka Situs",
+      repoCta: "Lihat Repositori",
       pendingLiveLabel: "Link Menyusul",
       nextBuildTitle: "Ada kebutuhan sistem khusus?",
       nextBuildDesc:
@@ -564,7 +567,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
         {
           id: "01",
           code: "AM-01",
-          domainLabel: "siakad-mata.internal",
+          domainLabel: "siakad.mata.sch.id",
           title: "SIAKAD MATA",
           client: "Madrasah Aliyah Tahfidz Annuqayah",
           typeLabel: "Sistem Akademik & Presensi",
@@ -575,12 +578,13 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["6 Peran / 23 Izin", "QR HMAC-SHA256", "128 Tes PHPUnit"],
           stack: ["Laravel 13", "PHP 8.3", "PostgreSQL", "Docker", "Tailwind v4"],
           variant: "siakad",
-          liveUrl: "",
+          image: "/projects/siakad.png",
+          liveUrl: "https://siakad.mata.sch.id/",
         },
         {
           id: "02",
           code: "AM-02",
-          domainLabel: "uka-gallery.id",
+          domainLabel: "ukagallery.id",
           title: "UKA Gallery",
           client: "UKA Makeup & Gallery",
           typeLabel: "Platform Rental & Booking MUA",
@@ -591,12 +595,13 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["lockForUpdate()", "DP 50% Otomatis", "31 Tes PHPUnit"],
           stack: ["Laravel 13", "Filament 5", "Livewire", "MySQL", "DomPDF"],
           variant: "uka",
-          liveUrl: "",
+          image: "/projects/uka-gallery.png",
+          liveUrl: "https://ukagallery.id/",
         },
         {
           id: "03",
           code: "AM-03",
-          domainLabel: "sipeka-iot.device",
+          domainLabel: "sipeka.sdntlontoraja6.sch.id",
           title: "SIPEKA IoT",
           client: "SDN Tlontoraja 6 Pamekasan",
           typeLabel: "Info Sekolah + Pemindai IoT",
@@ -607,7 +612,8 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["8 Modul Inti", "ESP32 + GM65", "Livewire Polling"],
           stack: ["Laravel 12", "Filament v5", "Livewire v4", "ESP32", "MySQL"],
           variant: "sipeka",
-          liveUrl: "",
+          image: "/projects/sipeka.png",
+          liveUrl: "https://sipeka.sdntlontoraja6.sch.id/",
         },
         {
           id: "04",
@@ -628,7 +634,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
         {
           id: "05",
           code: "AM-05",
-          domainLabel: "ecosort.apk",
+          domainLabel: "github.com/MTF123-art/EcoSort",
           title: "EcoSort AI",
           client: "Proyek Pribadi",
           typeLabel: "Aplikasi Mobile Flutter + Gemini AI",
@@ -639,12 +645,12 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["Gemini Vision AI", "Tips Daur Ulang", "APK Siap Pasang"],
           stack: ["Flutter", "Dart", "Gemini API", "Material Design"],
           variant: "ecosort",
-          liveUrl: "",
+          repoUrl: "https://github.com/MTF123-art/EcoSort",
         },
         {
           id: "06",
           code: "AM-06",
-          domainLabel: "inscore.capstone",
+          domainLabel: "github.com/AZulUye/Inscore-App",
           title: "Inscore MVP",
           client: "BEKUP Create Bootcamp 2025",
           typeLabel: "Capstone Startup · 100 Besar",
@@ -655,7 +661,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           highlights: ["100 Besar Nasional", "Meta Graph API", "Tim 4 Orang"],
           stack: ["Flutter", "Laravel", "Meta Graph API", "REST API"],
           variant: "inscore",
-          liveUrl: "",
+          repoUrl: "https://github.com/AZulUye/Inscore-App",
         },
       ],
     },
@@ -797,9 +803,6 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
             "JavaScript",
             "Blade",
             "REST API",
-            "RBAC (Spatie)",
-            "Laravel Excel",
-            "DomPDF",
             "Queues & Cron",
           ],
         },

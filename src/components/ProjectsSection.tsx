@@ -152,8 +152,10 @@ export function ProjectsSection() {
                       className="inline-flex items-center gap-2 pb-1 border-b-2 border-[#0b1623] font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#0b1623] hover:text-[#1282d4] hover:border-[#1282d4] cursor-pointer transition-colors"
                     >
                       <span>
-                        {project.liveUrl || project.repoUrl
+                        {project.liveUrl
                           ? projects.liveCta
+                          : project.repoUrl
+                          ? projects.repoCta
                           : projects.pendingLiveLabel}
                       </span>
                       {(project.liveUrl || project.repoUrl) && (
