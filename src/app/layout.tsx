@@ -95,7 +95,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
   verification: {
-    google: "JnA3IicwreHojA4yDDLlEcIvBBe_s2gXsUe36iCs590",
+    google: "znBsPppJxUnCEIcq5JsEHCYlKpF89eBjvDDsWpxuAQY",
   },
 };
 
