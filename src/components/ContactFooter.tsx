@@ -1,13 +1,22 @@
 "use client";
 
 import { ArrowDown, ArrowUp, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
-import { PROFILE_LINKS } from "@/data/portfolio";
-import { useLanguage } from "./LanguageContext";
+import type { Lang, PortfolioContent } from "@/data/portfolio";
+import { PROFILE_LINKS, getWhatsAppUrl } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
 
-export function ContactFooter() {
-  const { lang, content, handleDownloadCv, showNotice } = useLanguage();
-  const { contact, meta } = content;
+export function ContactFooter({
+  lang,
+  content,
+}: {
+  lang: Lang;
+  content: PortfolioContent;
+}) {
+  const { contact } = content;
+  const cvUrl = PROFILE_LINKS.cvPdfUrl[lang];
+  const cvFileName =
+    lang === "en" ? "AhmadMuqtafi_CV_ENG.pdf" : "AhmadMuqtafi_CV_ID.pdf";
+  const whatsappUrl = getWhatsAppUrl(lang);
 
   return (
     <footer
@@ -22,15 +31,15 @@ export function ContactFooter() {
               04 {"//"} {contact.eyebrow}
             </div>
             <h2 className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.84] text-white text-[clamp(3.2rem,10.2vw,8.6rem)]">
-              {lang === "en" ? "OPEN TO WORK" : "SIAP BERGABUNG"}
+              {contact.headingLead}
             </h2>
             <div className="font-editorial italic text-[clamp(2.8rem,7.8vw,6.4rem)] leading-[0.92] text-[#e3f1fc] -mt-1">
-              {lang === "en" ? "let's talk." : "mari berdiskusi."}
+              {contact.headingAccent}
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href={PROFILE_LINKS.whatsappUrl}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 bg-[#0b1623] hover:bg-white hover:text-[#0b1623] text-white font-mono text-[11px] font-bold uppercase tracking-[0.2em] px-5 py-3.5 transition-colors"
@@ -63,7 +72,7 @@ export function ContactFooter() {
               {PROFILE_LINKS.email}
             </a>
             <a
-              href={PROFILE_LINKS.whatsappUrl}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-mono text-sm font-bold text-white hover:text-[#0b1623] transition-colors"
@@ -94,35 +103,25 @@ export function ContactFooter() {
                 </a>
               </li>
               <li>
-                {PROFILE_LINKS.githubUrl ? (
-                  <a
-                    href={PROFILE_LINKS.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-white hover:text-[#0b1623] transition-colors whitespace-nowrap"
-                  >
-                    <span>GITHUB</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => showNotice(meta.githubPlaceholderToast)}
-                    className="inline-flex items-center gap-2 text-white/90 hover:text-[#0b1623] transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    <span>{contact.githubLabel}</span>
-                  </button>
-                )}
+                <a
+                  href={PROFILE_LINKS.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-white hover:text-[#0b1623] transition-colors whitespace-nowrap"
+                >
+                  <span>{contact.githubLabel}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={handleDownloadCv}
-                  className="inline-flex items-center gap-1.5 text-white hover:text-[#0b1623] transition-colors cursor-pointer whitespace-nowrap"
+                <a
+                  href={cvUrl}
+                  download={cvFileName}
+                  className="inline-flex items-center gap-1.5 text-white hover:text-[#0b1623] transition-colors whitespace-nowrap"
                 >
                   <span>{contact.cvLabel}</span>
                   <ArrowDown className="w-3.5 h-3.5" />
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -130,13 +129,12 @@ export function ContactFooter() {
           <div className="md:col-span-3 space-y-3">
             <div className="font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-[#e3f1fc]">
               {"/ "}
-              {lang === "en" ? "DISCIPLINES" : "DISIPLIN"}
+              {contact.disciplinesLabel}
             </div>
             <ul className="space-y-1.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-white">
-              <li>Full Stack Web</li>
-              <li>Laravel &amp; REST API</li>
-              <li>Mobile (Flutter)</li>
-              <li>{lang === "en" ? "IoT Integration" : "Integrasi IoT"}</li>
+              {contact.disciplines.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
             </ul>
           </div>
         </div>

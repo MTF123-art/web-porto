@@ -1,14 +1,27 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowDown, X } from "lucide-react";
-import { PROFILE_LINKS } from "@/data/portfolio";
-import { useLanguage } from "./LanguageContext";
+import type { Lang, PortfolioContent } from "@/data/portfolio";
+import { PROFILE_LINKS, getWhatsAppUrl } from "@/data/portfolio";
 
 const SECTIONS = ["projects", "experience", "skills", "contact"] as const;
 
-export function TopNav() {
-  const { lang, setLang, content, handleDownloadCv } = useLanguage();
+function rememberLang(next: Lang) {
+  document.cookie = `muqtafi-lang=${next}; path=/; max-age=31536000; samesite=lax`;
+}
+
+export function TopNav({
+  lang,
+  content,
+}: {
+  lang: Lang;
+  content: PortfolioContent;
+}) {
+  const cvUrl = PROFILE_LINKS.cvPdfUrl[lang];
+  const cvFileName =
+    lang === "en" ? "AhmadMuqtafi_CV_ENG.pdf" : "AhmadMuqtafi_CV_ID.pdf";
   const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -65,10 +78,10 @@ export function TopNav() {
   }, [menuOpen]);
 
   const links = [
-    { id: "projects", label: content.nav.projects, href: "#projects" },
-    { id: "experience", label: content.nav.experience, href: "#experience" },
-    { id: "skills", label: content.nav.skills, href: "#skills" },
-    { id: "contact", label: content.nav.contact, href: "#contact" },
+    { id: "projects", label: content.nav.projects, href: `/${lang}#projects` },
+    { id: "experience", label: content.nav.experience, href: `/${lang}#experience` },
+    { id: "skills", label: content.nav.skills, href: `/${lang}#skills` },
+    { id: "contact", label: content.nav.contact, href: `/${lang}#contact` },
   ];
 
   return (
@@ -82,12 +95,12 @@ export function TopNav() {
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 flex items-center justify-between gap-6">
           {/* Pure typographic wordmark — no box, no SVG icon */}
-          <a
-            href="#top"
+          <Link
+            href={`/${lang}#top`}
             className="font-display text-lg sm:text-xl font-extrabold tracking-[-0.04em] text-[#0b1623] hover:text-[#1282d4] transition-colors shrink-0 leading-none"
           >
             muqtafi<span className="text-[#1282d4]">.</span>
-          </a>
+          </Link>
 
           {/* Clean, airy centered links */}
           <nav
@@ -125,43 +138,43 @@ export function TopNav() {
               aria-label="Language toggle"
               className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider"
             >
-              <button
-                type="button"
-                onClick={() => setLang("en")}
-                aria-pressed={lang === "en"}
-                className={`cursor-pointer transition-colors ${
+              <Link
+                href="/en"
+                onClick={() => rememberLang("en")}
+                aria-current={lang === "en" ? "page" : undefined}
+                className={`transition-colors ${
                   lang === "en"
                     ? "text-[#0b1623] font-bold underline decoration-[#0d66a8] decoration-2 underline-offset-4"
                     : "text-[#465463] hover:text-[#0b1623]"
                 }`}
               >
                 EN
-              </button>
+              </Link>
               <span className="text-[#0b1623]/30" aria-hidden="true">
                 /
               </span>
-              <button
-                type="button"
-                onClick={() => setLang("id")}
-                aria-pressed={lang === "id"}
-                className={`cursor-pointer transition-colors ${
+              <Link
+                href="/id"
+                onClick={() => rememberLang("id")}
+                aria-current={lang === "id" ? "page" : undefined}
+                className={`transition-colors ${
                   lang === "id"
                     ? "text-[#0b1623] font-bold underline decoration-[#0d66a8] decoration-2 underline-offset-4"
                     : "text-[#465463] hover:text-[#0b1623]"
                 }`}
               >
                 ID
-              </button>
+              </Link>
             </div>
 
-            <button
-              type="button"
-              onClick={handleDownloadCv}
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b1623] border-b border-[#0b1623] pb-0.5 hover:text-[#1282d4] hover:border-[#1282d4] cursor-pointer transition-colors"
+            <a
+              href={cvUrl}
+              download={cvFileName}
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b1623] border-b border-[#0b1623] pb-0.5 hover:text-[#1282d4] hover:border-[#1282d4] transition-colors"
             >
               <span>{content.nav.cvShort}</span>
               <ArrowDown className="w-3 h-3" />
-            </button>
+            </a>
           </div>
 
           {/* Minimal mobile text toggle (no boxy hamburger button) */}
@@ -169,7 +182,7 @@ export function TopNav() {
             ref={triggerRef}
             type="button"
             onClick={() => setMenuOpen(true)}
-            aria-label={lang === "en" ? "Open menu" : "Buka menu"}
+            aria-label={content.nav.openMenu}
             aria-expanded={menuOpen}
             className="md:hidden font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#0b1623] border-b border-[#0b1623] py-2 min-h-[40px] inline-flex items-center cursor-pointer"
           >
@@ -196,7 +209,7 @@ export function TopNav() {
         <aside
           role="dialog"
           aria-modal="true"
-          aria-label={lang === "en" ? "Navigation menu" : "Menu navigasi"}
+          aria-label={content.nav.navigationMenu}
           className={`absolute top-0 right-0 h-full w-[82vw] max-w-[320px] surface-bone border-l border-[#0b1623]/20 p-7 flex flex-col justify-between transition-transform duration-250 ease-out ${
             menuOpen ? "translate-x-0" : "translate-x-full"
           }`}
@@ -213,7 +226,7 @@ export function TopNav() {
                   setMenuOpen(false);
                   triggerRef.current?.focus();
                 }}
-                aria-label={lang === "en" ? "Close menu" : "Tutup menu"}
+                aria-label={content.nav.closeMenu}
                 className="text-[#0b1623] hover:text-[#0d66a8] min-h-[44px] min-w-[44px] inline-flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="w-5 h-5" />
@@ -235,48 +248,48 @@ export function TopNav() {
 
             <div className="mt-10 pt-6 border-t border-[#0b1623]/15 flex items-center justify-between">
               <div className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-wider">
-                <button
-                  type="button"
-                  onClick={() => setLang("en")}
-                  className={`cursor-pointer min-h-[40px] px-1 ${
+                <Link
+                  href="/en"
+                  onClick={() => rememberLang("en")}
+                  aria-current={lang === "en" ? "page" : undefined}
+                  className={`inline-flex items-center min-h-[40px] px-1 ${
                     lang === "en"
                       ? "text-[#0b1623] font-bold underline decoration-[#0d66a8] decoration-2 underline-offset-4"
                       : "text-[#465463]"
                   }`}
                 >
                   EN
-                </button>
+                </Link>
                 <span className="text-[#0b1623]/25">/</span>
-                <button
-                  type="button"
-                  onClick={() => setLang("id")}
-                  className={`cursor-pointer min-h-[40px] px-1 ${
+                <Link
+                  href="/id"
+                  onClick={() => rememberLang("id")}
+                  aria-current={lang === "id" ? "page" : undefined}
+                  className={`inline-flex items-center min-h-[40px] px-1 ${
                     lang === "id"
                       ? "text-[#0b1623] font-bold underline decoration-[#0d66a8] decoration-2 underline-offset-4"
                       : "text-[#465463]"
                   }`}
                 >
                   ID
-                </button>
+                </Link>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  handleDownloadCv();
-                }}
-                className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0b1623] border-b border-[#0b1623] pb-0.5 cursor-pointer"
+              <a
+                href={cvUrl}
+                download={cvFileName}
+                onClick={() => setMenuOpen(false)}
+                className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0b1623] border-b border-[#0b1623] pb-0.5"
               >
                 <span>{content.meta.secondaryCta}</span>
                 <ArrowDown className="w-3.5 h-3.5" />
-              </button>
+              </a>
             </div>
           </div>
 
           <div className="relative z-10 pt-5 border-t border-[#0b1623]/15 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-wider text-[#1282d4]">
             <a
-              href={PROFILE_LINKS.whatsappUrl}
+              href={getWhatsAppUrl(lang)}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:underline"

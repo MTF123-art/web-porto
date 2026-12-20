@@ -2,15 +2,26 @@
 
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { ProjectCategory, ProjectItem } from "@/data/portfolio";
-import { useLanguage } from "./LanguageContext";
+import type {
+  Lang,
+  PortfolioContent,
+  ProjectCategory,
+  ProjectItem,
+} from "@/data/portfolio";
+import { useNotice } from "./NoticeContext";
 import { ProjectBrowserFrame } from "./ProjectBrowserFrame";
 import { Reveal } from "./Reveal";
 
 const CATEGORIES: ProjectCategory[] = ["all", "web", "mobile", "iot", "govtech"];
 
-export function ProjectsSection() {
-  const { lang, content, showNotice } = useLanguage();
+export function ProjectsSection({
+  lang,
+  content,
+}: {
+  lang: Lang;
+  content: PortfolioContent;
+}) {
+  const { showNotice } = useNotice();
   const { projects, meta } = content;
   const [filter, setFilter] = useState<ProjectCategory>("all");
 
@@ -47,31 +58,20 @@ export function ProjectsSection() {
                 01 {"//"} {projects.eyebrow}
               </div>
               <h2
-                aria-label={lang === "en" ? "PROJECT index." : "INDEKS karya."}
+                aria-label={`${projects.headingLead} ${projects.headingAccent}`}
                 className="font-display font-extrabold uppercase tracking-[-0.035em] leading-[0.9] text-[#0b1623] text-[clamp(2.6rem,6vw,5rem)]"
               >
-                {lang === "en" ? (
-                  <>
-                    PROJECT{" "}
-                    <span className="font-editorial italic font-normal normal-case tracking-normal text-[#1282d4]">
-                      index.
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    INDEKS{" "}
-                    <span className="font-editorial italic font-normal normal-case tracking-normal text-[#1282d4]">
-                      karya.
-                    </span>
-                  </>
-                )}
+                {projects.headingLead}{" "}
+                <span className="font-editorial italic font-normal normal-case tracking-normal text-[#1282d4]">
+                  {projects.headingAccent}
+                </span>
               </h2>
             </div>
 
             {/* Sharp mono filter buttons */}
             <div
               role="group"
-              aria-label={lang === "en" ? "Filter projects by category" : "Filter proyek berdasarkan kategori"}
+              aria-label={projects.filterAriaLabel}
               className="flex flex-wrap gap-1.5"
             >
               {CATEGORIES.map((cat) => {
@@ -196,7 +196,7 @@ export function ProjectsSection() {
                 </div>
               </div>
               <a
-                href="#contact"
+                href={`/${lang}#contact`}
                 className="inline-flex items-center gap-2.5 bg-[#0b1623] hover:bg-[#1282d4] text-white font-mono text-[10px] font-bold uppercase tracking-[0.22em] px-5 py-3.5 transition-colors shrink-0 self-start sm:self-auto"
               >
                 <span>{projects.nextBuildCta}</span>

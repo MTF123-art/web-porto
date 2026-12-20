@@ -1,8 +1,10 @@
+import type { Lang } from "@/data/portfolio";
 import { PORTFOLIO_DATA, PROFILE_LINKS } from "@/data/portfolio";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_LOCALIZED, SITE_NAME, SITE_URL } from "@/lib/site";
 
-export function JsonLd() {
-  const projects = PORTFOLIO_DATA.en.projects.items;
+export function JsonLd({ lang }: { lang: Lang }) {
+  const projects = PORTFOLIO_DATA[lang].projects.items;
+  const localized = SITE_LOCALIZED[lang];
 
   const schema = {
     "@context": "https://schema.org",
@@ -13,7 +15,7 @@ export function JsonLd() {
         name: SITE_NAME,
         alternateName: "muqtafi.",
         jobTitle: "Full Stack & Mobile Developer",
-        description: SITE_DESCRIPTION,
+        description: localized.description,
         url: SITE_URL,
         email: `mailto:${PROFILE_LINKS.email}`,
         telephone: PROFILE_LINKS.phoneDisplay,
@@ -52,10 +54,10 @@ export function JsonLd() {
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
-        url: SITE_URL,
+        url: `${SITE_URL}/${lang}`,
         name: `${SITE_NAME} — Full Stack & Mobile Developer`,
-        description: SITE_DESCRIPTION,
-        inLanguage: ["en", "id"],
+        description: localized.description,
+        inLanguage: [lang],
         author: {
           "@id": `${SITE_URL}/#person`,
         },

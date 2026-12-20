@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { isLang } from "@/data/portfolio";
 
 export const alt = "Ahmad Muqtafi — Full Stack & Mobile Developer";
 export const size = {
@@ -7,7 +8,15 @@ export const size = {
 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+  const isId = isLang(lang) && lang === "id";
+  const locationLabel = isId ? "Sumenep, Jawa Timur · ID" : "Sumenep, East Java · ID";
+  const awardLabel = isId ? "Juara 1 AID Sumenep 2025" : "1st Place AID Sumenep 2025";
   return new ImageResponse(
     (
       <div
@@ -36,7 +45,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>muqtafi.</span>
-          <span>Sumenep, East Java · ID</span>
+          <span>{locationLabel}</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -83,7 +92,7 @@ export default function OpenGraphImage() {
         >
           <span>Laravel · Filament · Livewire · Flutter · ESP32 IoT</span>
           <span style={{ color: "#7cc4fa", fontWeight: 700 }}>
-            1st Place AID Sumenep 2025
+            {awardLabel}
           </span>
         </div>
       </div>

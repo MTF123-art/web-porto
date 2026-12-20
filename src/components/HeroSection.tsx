@@ -1,12 +1,20 @@
 "use client";
 
 import { ArrowDown, ArrowRight, ArrowUpRight, Download } from "lucide-react";
-import { PROFILE_LINKS } from "@/data/portfolio";
-import { useLanguage } from "./LanguageContext";
+import type { Lang, PortfolioContent } from "@/data/portfolio";
+import { PROFILE_LINKS, getWhatsAppUrl } from "@/data/portfolio";
 
-export function HeroSection() {
-  const { lang, content, handleDownloadCv } = useLanguage();
+export function HeroSection({
+  lang,
+  content,
+}: {
+  lang: Lang;
+  content: PortfolioContent;
+}) {
   const { meta } = content;
+  const cvUrl = PROFILE_LINKS.cvPdfUrl[lang];
+  const cvFileName =
+    lang === "en" ? "AhmadMuqtafi_CV_ENG.pdf" : "AhmadMuqtafi_CV_ID.pdf";
 
   return (
     <section
@@ -70,19 +78,9 @@ export function HeroSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mt-8 md:mt-12">
             <div className="lg:col-span-7">
               <p className="font-editorial italic text-[clamp(1.85rem,3.6vw,3.1rem)] leading-[1.08] text-[#0b1623]">
-                {lang === "en" ? (
-                  <>
-                    Engineering{" "}
-                    <span className="text-[#1282d4]">dependable systems</span>{" "}
-                    for schools, government &amp; growing businesses.
-                  </>
-                ) : (
-                  <>
-                    Merancang{" "}
-                    <span className="text-[#1282d4]">sistem yang tangguh</span>{" "}
-                    untuk sekolah, instansi &amp; bisnis yang bertumbuh.
-                  </>
-                )}
+                {meta.heroHeadlineLead}{" "}
+                <span className="text-[#1282d4]">{meta.heroHeadlineAccent}</span>{" "}
+                {meta.heroHeadlineTail}
               </p>
             </div>
 
@@ -102,19 +100,19 @@ export function HeroSection() {
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
 
-                <button
-                  type="button"
-                  onClick={handleDownloadCv}
-                  className="inline-flex items-center gap-2 border border-[#0b1623] bg-white hover:bg-[#dcebf7] text-[#0b1623] font-mono text-[10px] font-bold uppercase tracking-[0.22em] px-4 py-3.5 cursor-pointer transition-colors"
+                <a
+                  href={cvUrl}
+                  download={cvFileName}
+                  className="inline-flex items-center gap-2 border border-[#0b1623] bg-white hover:bg-[#dcebf7] text-[#0b1623] font-mono text-[10px] font-bold uppercase tracking-[0.22em] px-4 py-3.5 transition-colors"
                 >
                   <Download className="w-3.5 h-3.5 text-[#0d66a8]" />
                   <span>{meta.secondaryCta}</span>
-                </button>
+                </a>
               </div>
 
               <div>
                 <a
-                  href="#projects"
+                  href={`/${lang}#projects`}
                   className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#0d66a8] hover:text-[#0b1623] border-b border-[#0d66a8]/60 hover:border-[#0b1623] pb-0.5 transition-colors"
                 >
                   <span>{meta.exploreLink}</span>
@@ -133,7 +131,7 @@ export function HeroSection() {
               className="px-5 sm:px-8 py-5 md:py-6 flex flex-col justify-between bg-[#f2f1ed]/80"
             >
               <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.24em] text-[#0d66a8]">
-                0{idx + 1} · {lang === "en" ? "SPEC" : "SPEK"}
+                0{idx + 1} · {meta.specLabel}
               </span>
               <div className="mt-2">
                 <div className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0b1623] leading-none">
@@ -157,7 +155,7 @@ export function HeroSection() {
               {PROFILE_LINKS.email}
             </a>
             <a
-              href={PROFILE_LINKS.whatsappUrl}
+              href={getWhatsAppUrl(lang)}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#1282d4] transition-colors"
@@ -174,10 +172,10 @@ export function HeroSection() {
             </a>
           </div>
           <a
-            href="#projects"
+            href={`/${lang}#projects`}
             className="hidden sm:inline-flex items-center gap-1.5 text-[#0b1623] font-bold hover:text-[#1282d4] transition-colors"
           >
-            <span>{lang === "en" ? "SCROLL" : "GULIR"}</span>
+            <span>{meta.scrollLabel}</span>
             <ArrowDown className="w-3 h-3" />
           </a>
         </div>

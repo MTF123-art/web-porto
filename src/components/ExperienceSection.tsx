@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
+import type { PortfolioContent } from "@/data/portfolio";
 import { PROFILE_LINKS } from "@/data/portfolio";
-import { useLanguage } from "./LanguageContext";
 import { Reveal } from "./Reveal";
 
-export function ExperienceSection() {
-  const { lang, content } = useLanguage();
+export function ExperienceSection({
+  content,
+}: {
+  content: PortfolioContent;
+}) {
   const { experience } = content;
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
@@ -34,24 +37,13 @@ export function ExperienceSection() {
                 02 {"//"} {experience.eyebrow}
               </div>
               <h2
-                aria-label={lang === "en" ? "EXPERIENCE ledger." : "RIWAYAT kerja."}
+                aria-label={`${experience.headingLead} ${experience.headingAccent}`}
                 className="font-display font-extrabold uppercase tracking-[-0.035em] leading-[0.9] text-[#f2f1ed] text-[clamp(2.6rem,6vw,5rem)]"
               >
-                {lang === "en" ? (
-                  <>
-                    EXPERIENCE{" "}
-                    <span className="font-editorial italic font-normal normal-case tracking-normal text-[#4eb2f5]">
-                      ledger.
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    RIWAYAT{" "}
-                    <span className="font-editorial italic font-normal normal-case tracking-normal text-[#4eb2f5]">
-                      kerja.
-                    </span>
-                  </>
-                )}
+                {experience.headingLead}{" "}
+                <span className="font-editorial italic font-normal normal-case tracking-normal text-[#4eb2f5]">
+                  {experience.headingAccent}
+                </span>
               </h2>
             </div>
 

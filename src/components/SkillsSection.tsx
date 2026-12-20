@@ -1,11 +1,14 @@
 "use client";
 
-import { useLanguage } from "./LanguageContext";
+import type { PortfolioContent } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
 
-export function SkillsSection() {
-  const { lang, content } = useLanguage();
-  const { skills } = content;
+export function SkillsSection({
+  content,
+}: {
+  content: PortfolioContent;
+}) {
+  const { skills, meta } = content;
 
   return (
     <section
@@ -20,24 +23,13 @@ export function SkillsSection() {
                 03 {"//"} {skills.eyebrow}
               </div>
               <h2
-                aria-label={lang === "en" ? "TECH specifications." : "SPESIFIKASI teknis."}
+                aria-label={`${skills.headingLead} ${skills.headingAccent}`}
                 className="font-display font-extrabold uppercase tracking-[-0.035em] leading-[0.9] text-[#0b1623] text-[clamp(2.6rem,6vw,5rem)]"
               >
-                {lang === "en" ? (
-                  <>
-                    TECH{" "}
-                    <span className="font-editorial italic font-normal normal-case tracking-normal text-[#1282d4]">
-                      specifications.
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    SPESIFIKASI{" "}
-                    <span className="font-editorial italic font-normal normal-case tracking-normal text-[#1282d4]">
-                      teknis.
-                    </span>
-                  </>
-                )}
+                {skills.headingLead}{" "}
+                <span className="font-editorial italic font-normal normal-case tracking-normal text-[#1282d4]">
+                  {skills.headingAccent}
+                </span>
               </h2>
             </div>
             <p className="text-sm text-[#465463] max-w-sm leading-relaxed">
@@ -57,7 +49,7 @@ export function SkillsSection() {
               <div className="p-6 md:p-8 h-full flex flex-col">
                 <div className="pb-4 mb-5 border-b border-[#0b1623]">
                   <div className="font-mono text-[9px] font-bold uppercase tracking-[0.24em] text-[#0d66a8]">
-                    {lang === "en" ? "SPEC" : "SPEK"} 0{idx + 1} · {group.subtitle}
+                    {meta.specLabel} 0{idx + 1} · {group.subtitle}
                   </div>
                   <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-[#0b1623] mt-1">
                     {group.title}

@@ -74,9 +74,16 @@ export interface PortfolioContent {
     dossierTitle: string;
     dossierTag: string;
     dossierStats: DossierStat[];
-    cvPlaceholderToast: string;
+    heroHeadlineLead: string;
+    heroHeadlineAccent: string;
+    heroHeadlineTail: string;
+    specLabel: string;
+    scrollLabel: string;
+    skipToContent: string;
     projectPlaceholderToast: string;
-    githubPlaceholderToast: string;
+    noticeEmailCta: string;
+    noticeEmailSubject: string;
+    noticeCloseLabel: string;
   };
   nav: {
     projects: string;
@@ -84,10 +91,15 @@ export interface PortfolioContent {
     skills: string;
     contact: string;
     cvShort: string;
+    openMenu: string;
+    closeMenu: string;
+    navigationMenu: string;
   };
   projects: {
     eyebrow: string;
-    heading: string;
+    headingLead: string;
+    headingAccent: string;
+    filterAriaLabel: string;
     filterLabels: Record<ProjectCategory, string>;
     liveCta: string;
     repoCta: string;
@@ -99,7 +111,8 @@ export interface PortfolioContent {
   };
   experience: {
     eyebrow: string;
-    heading: string;
+    headingLead: string;
+    headingAccent: string;
     moreLinkedin: string;
     showMorePoints: string;
     showLessPoints: string;
@@ -117,12 +130,17 @@ export interface PortfolioContent {
   };
   skills: {
     eyebrow: string;
-    heading: string;
+    headingLead: string;
+    headingAccent: string;
     subtitle: string;
     groups: SkillGroup[];
   };
   contact: {
     eyebrow: string;
+    headingLead: string;
+    headingAccent: string;
+    disciplinesLabel: string;
+    disciplines: string[];
     description: string;
     whatsappCta: string;
     emailCta: string;
@@ -149,10 +167,26 @@ export const PROFILE_LINKS = {
   linkedinUrl: "https://www.linkedin.com/in/ahmad-muqtafi-410bb830a",
   githubUrl: "https://github.com/MTF123-art",
   cvPdfUrl: {
-    en: "", // PLACEHOLDER: e.g. "/cv/AhmadMuqtafi_CV_ENG.pdf"
-    id: "", // PLACEHOLDER: e.g. "/cv/AhmadMuqtafi_CV_ID.pdf"
+    en: "/cv/AhmadMuqtafi_CV_ENG.pdf",
+    id: "/cv/AhmadMuqtafi_CV_ID.pdf",
+  } as Record<Lang, string>,
+  whatsappText: {
+    en: "Hello Ahmad, I found your portfolio and would like to discuss an opportunity.",
+    id: "Halo Ahmad, saya melihat portfolio Anda dan ingin mendiskusikan sebuah peluang.",
   } as Record<Lang, string>,
 };
+
+export function getWhatsAppUrl(lang: Lang): string {
+  return `${PROFILE_LINKS.whatsappUrl}?text=${encodeURIComponent(
+    PROFILE_LINKS.whatsappText[lang],
+  )}`;
+}
+
+export const LANGS: Lang[] = ["en", "id"];
+
+export function isLang(value: string): value is Lang {
+  return value === "en" || value === "id";
+}
 
 export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
   en: {
@@ -177,12 +211,17 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
         { value: "1st", label: "AID Sumenep 2025" },
         { value: "Top 100", label: "BEKUP Create Nat'l" },
       ],
-      cvPlaceholderToast:
-        "Public CV PDF is not uploaded yet — you can view the full profile on LinkedIn or request the PDF via Email.",
+      heroHeadlineLead: "Engineering",
+      heroHeadlineAccent: "dependable systems",
+      heroHeadlineTail: "for schools, government & growing businesses.",
+      specLabel: "SPEC",
+      scrollLabel: "SCROLL",
+      skipToContent: "Skip to projects",
       projectPlaceholderToast:
         "This project's public link is being finalized. Feel free to request a walkthrough via Email or LinkedIn.",
-      githubPlaceholderToast:
-        "GitHub profile link will be shared shortly. In the meantime, connect on LinkedIn or send an email.",
+      noticeEmailCta: "Email Request",
+      noticeEmailSubject: "Project Walkthrough Request — Ahmad Muqtafi",
+      noticeCloseLabel: "Close notice",
     },
     nav: {
       projects: "Projects",
@@ -190,10 +229,15 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
       skills: "Skills",
       contact: "Contact",
       cvShort: "CV",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      navigationMenu: "Navigation menu",
     },
     projects: {
       eyebrow: "Selected Work",
-      heading: "Systems built for real operations.",
+      headingLead: "PROJECT",
+      headingAccent: "index.",
+      filterAriaLabel: "Filter projects by category",
       filterLabels: {
         all: "All",
         web: "Web",
@@ -312,7 +356,8 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
     },
     experience: {
       eyebrow: "Career & Academic Ledger",
-      heading: "Experience & recognition.",
+      headingLead: "EXPERIENCE",
+      headingAccent: "ledger.",
       moreLinkedin: "Full profile on LinkedIn",
       showMorePoints: "Show more points",
       showLessPoints: "Show fewer points",
@@ -431,7 +476,8 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
     },
     skills: {
       eyebrow: "Technical Capabilities",
-      heading: "Tools & technologies.",
+      headingLead: "TECH",
+      headingAccent: "specifications.",
       subtitle:
         "A pragmatic engineering stack focused on maintainable backends, responsive web UIs, cross-platform mobile apps, and hardware integration.",
       groups: [
@@ -496,6 +542,15 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
     },
     contact: {
       eyebrow: "Get in Touch",
+      headingLead: "OPEN TO WORK",
+      headingAccent: "let's talk.",
+      disciplinesLabel: "DISCIPLINES",
+      disciplines: [
+        "Full Stack Web",
+        "Laravel & REST API",
+        "Mobile (Flutter)",
+        "IoT Integration",
+      ],
       description:
         "Currently open for Junior Full Stack / Backend Developer roles, school or institutional systems, and freelance web projects.",
       whatsappCta: "Chat on WhatsApp",
@@ -503,7 +558,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
       metaHeading: "Direct Channels",
       networkHeading: "Links & Resume",
       linkedinLabel: "LinkedIn",
-      githubLabel: "GitHub (Soon)",
+      githubLabel: "GitHub",
       cvLabel: "Download CV (PDF)",
       copyright: "© 2026 Ahmad Muqtafi · Sumenep, East Java",
       backToTop: "Back to top",
@@ -532,12 +587,17 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
         { value: "Juara 1", label: "AID Sumenep 2025" },
         { value: "Top 100", label: "BEKUP Create Nasional" },
       ],
-      cvPlaceholderToast:
-        "File PDF CV publik belum diunggah — silakan cek profil lengkap di LinkedIn atau minta CV langsung melalui Email.",
+      heroHeadlineLead: "Merancang",
+      heroHeadlineAccent: "sistem yang tangguh",
+      heroHeadlineTail: "untuk sekolah, instansi & bisnis yang bertumbuh.",
+      specLabel: "SPEK",
+      scrollLabel: "GULIR",
+      skipToContent: "Lewati ke proyek",
       projectPlaceholderToast:
         "Tautan publik proyek ini sedang disiapkan. Silakan minta demo atau rinciannya lewat Email atau LinkedIn.",
-      githubPlaceholderToast:
-        "Tautan GitHub akan segera ditambahkan. Sementara itu, silakan terhubung melalui LinkedIn atau Email.",
+      noticeEmailCta: "Minta via Email",
+      noticeEmailSubject: "Permintaan Demo Proyek — Ahmad Muqtafi",
+      noticeCloseLabel: "Tutup pemberitahuan",
     },
     nav: {
       projects: "Proyek",
@@ -545,10 +605,15 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
       skills: "Keahlian",
       contact: "Kontak",
       cvShort: "CV",
+      openMenu: "Buka menu",
+      closeMenu: "Tutup menu",
+      navigationMenu: "Menu navigasi",
     },
     projects: {
       eyebrow: "Karya Pilihan",
-      heading: "Sistem nyata untuk operasional harian.",
+      headingLead: "INDEKS",
+      headingAccent: "karya.",
+      filterAriaLabel: "Filter proyek berdasarkan kategori",
       filterLabels: {
         all: "Semua",
         web: "Web",
@@ -667,7 +732,8 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
     },
     experience: {
       eyebrow: "Rekam Jejak & Akademik",
-      heading: "Pengalaman & penghargaan.",
+      headingLead: "RIWAYAT",
+      headingAccent: "kerja.",
       moreLinkedin: "Profil lengkap di LinkedIn",
       showMorePoints: "Lihat poin lainnya",
       showLessPoints: "Ringkas poin",
@@ -786,7 +852,8 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
     },
     skills: {
       eyebrow: "Kemampuan Teknis",
-      heading: "Alat & teknologi.",
+      headingLead: "SPESIFIKASI",
+      headingAccent: "teknis.",
       subtitle:
         "Stack rekayasa pragmatis untuk membangun backend yang rapi, antarmuka web responsif, aplikasi mobile lintas platform, dan integrasi perangkat IoT.",
       groups: [
@@ -851,6 +918,15 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
     },
     contact: {
       eyebrow: "Mari Terhubung",
+      headingLead: "SIAP BERGABUNG",
+      headingAccent: "mari berdiskusi.",
+      disciplinesLabel: "DISIPLIN",
+      disciplines: [
+        "Full Stack Web",
+        "Laravel & REST API",
+        "Mobile (Flutter)",
+        "Integrasi IoT",
+      ],
       description:
         "Saat ini terbuka untuk posisi Junior Full Stack / Backend Developer, digitalisasi sekolah atau instansi, serta proyek web freelance.",
       whatsappCta: "Chat via WhatsApp",
@@ -858,7 +934,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
       metaHeading: "Kontak Langsung",
       networkHeading: "Tautan & Resume",
       linkedinLabel: "LinkedIn",
-      githubLabel: "GitHub (Segera)",
+      githubLabel: "GitHub",
       cvLabel: "Unduh CV (PDF)",
       copyright: "© 2026 Ahmad Muqtafi · Sumenep, Jawa Timur",
       backToTop: "Kembali ke atas",

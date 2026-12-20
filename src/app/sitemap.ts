@@ -1,13 +1,18 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { LANGS } from "@/data/portfolio";
+import { SITE_LAST_UPDATED, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: SITE_URL,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
+  return LANGS.map((lang) => ({
+    url: `${SITE_URL}/${lang}`,
+    lastModified: SITE_LAST_UPDATED,
+    changeFrequency: "monthly",
+    priority: 1,
+    alternates: {
+      languages: {
+        en: `${SITE_URL}/en`,
+        id: `${SITE_URL}/id`,
+      },
     },
-  ];
+  }));
 }
