@@ -1,7 +1,7 @@
 import type { Lang } from "@/data/portfolio";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://ahmadmuqtafi.netlify.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://ahmadmuqtafi.dev"
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "Ahmad Muqtafi";
