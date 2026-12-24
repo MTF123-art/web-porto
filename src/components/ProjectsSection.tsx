@@ -218,7 +218,11 @@ export function ProjectsSection({
                     isReversed ? "lg:order-1" : "lg:order-3"
                   }`}
                 >
-                  <ProjectBrowserFrame project={project} href={projectUrl} />
+                  <ProjectBrowserFrame
+                    project={project}
+                    href={projectUrl}
+                    lang={lang}
+                  />
                 </div>
               </article>
             </Reveal>

@@ -173,9 +173,9 @@ export function TopNav({
             onClick={() => setMenuOpen(true)}
             aria-label={content.nav.openMenu}
             aria-expanded={menuOpen}
-            className="md:hidden font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#0b1623] border-b border-[#0b1623] py-2 min-h-[44px] inline-flex items-center cursor-pointer"
+            className="md:hidden font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#0b1623] py-2 min-h-[44px] inline-flex items-center cursor-pointer"
           >
-            Menu
+            <span className="border-b border-[#0b1623] pb-0.5">Menu</span>
           </button>
         </div>
       </header>

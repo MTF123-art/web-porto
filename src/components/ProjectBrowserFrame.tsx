@@ -324,11 +324,14 @@ const BLUEPRINT_MAP: Record<MockupVariant, () => React.ReactElement> = {
 export function ProjectBrowserFrame({
   project,
   href,
+  lang = "en",
 }: {
   project: ProjectItem;
   href?: string;
+  lang?: "en" | "id";
 }) {
   const Preview = BLUEPRINT_MAP[project.variant];
+  const forWord = lang === "id" ? "untuk" : "for";
   const hoverBadge = project.liveUrl
     ? "LIVE ↗"
     : project.repoUrl
@@ -367,7 +370,7 @@ export function ProjectBrowserFrame({
             >
               <Image
                 src={project.image}
-                alt={`${project.title} — ${project.typeLabel} for ${project.client}`}
+                alt={`${project.title} — ${project.typeLabel} ${forWord} ${project.client}`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover grayscale-[28%] contrast-[1.03] transition-all duration-500 ease-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-[1.02]"
@@ -376,7 +379,7 @@ export function ProjectBrowserFrame({
           ) : (
             <Image
               src={project.image}
-              alt={`${project.title} — ${project.typeLabel} for ${project.client}`}
+              alt={`${project.title} — ${project.typeLabel} ${forWord} ${project.client}`}
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
               className="object-cover grayscale-[28%] contrast-[1.03] transition-all duration-500 ease-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-[1.02]"
